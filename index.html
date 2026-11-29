@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <style>
+        body {
+            display: grid;
+            min-height: 100svh;
+            margin: 0;
+            place-items: center;
+            overflow: auto;
+            background: #355e2c;
+            color: #fff;
+            font-family: Georgia, serif;
+        }
+
+        .game-shell {
+            display: grid;
+            justify-items: center;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .toolbar, .mobile-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        button {
+            border: 2px solid #fff3a6;
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: #512e77;
+            color: #fff;
+            font: bold 15px Georgia, serif;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        button:hover, button:focus-visible {
+            background: #7645a4;
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        .mobile-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 48px);
+            grid-template-rows: repeat(2, 42px);
+        }
+
+        .mobile-controls button {
+            padding: 2px;
+            font-size: 20px;
+        }
+
+        .mobile-controls [data-direction="up"] { grid-column: 2; grid-row: 1; }
+        .mobile-controls [data-direction="left"] { grid-column: 1; grid-row: 2; }
+        .mobile-controls [data-direction="down"] { grid-column: 2; grid-row: 2; }
+        .mobile-controls [data-direction="right"] { grid-column: 3; grid-row: 2; }
+
+        .hint {
+            margin: 0;
+            text-align: center;
+            font-size: 13px;
+            color: #e4f6c6;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100%;
+            max-height: min(72svh, 608px);
+            height: auto;
+            border: 3px solid rgba(255,255,255,.25);
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.35);
+            touch-action: none;
+        }
+
+        @media (min-width: 700px) {
+            .mobile-controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="game-shell">
+        <nav class="toolbar" aria-label="Game controls">
+            <button id="pauseButton" type="button">Pause</button>
+            <button id="restartButton" type="button">Restart</button>
+            <button id="difficultyButton" type="button">Mode: Classic</button>
+            <button id="themeButton" type="button">Theme: Garden</button>
+            <button id="soundButton" type="button">Sound: On</button>
+        </nav>
+        <canvas id="myCanvas" width="608" height="608" aria-label="Snake game board" role="img"></canvas>
+        <div class="mobile-controls" aria-label="Touch direction controls">
+            <button type="button" data-direction="up" aria-label="Move up">↑</button>
+            <button type="button" data-direction="left" aria-label="Move left">←</button>
+            <button type="button" data-direction="down" aria-label="Move down">↓</button>
+            <button type="button" data-direction="right" aria-label="Move right">→</button>
+        </div>
+        <p class="hint" id="gameHint">Arrows / WASD or swipe to move · Space to pause · R to restart · H for help · T theme · M sound</p>
+        <p class="hint" id="gameStatus" aria-live="polite"></p>
+    </main>
+    <script src="myScript.js"></script>
+</body>
+</html>
